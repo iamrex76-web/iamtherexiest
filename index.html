@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>He-Man Review | iamtherexiest</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold: #D4A017;
+    --bone: #F0EAD6;
+    --obsidian: #0E0E0E;
+    --steel: #2A2A3A;
+    --crimson: #8B1A1A;
+    --muted: #8A8A8A;
+    --purple: #6B3FA0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--obsidian); color: var(--bone); font-family: 'Inter', sans-serif; line-height: 1.7; }
+
+  .hero {
+    background: linear-gradient(160deg, #1a0a00 0%, #0E0E0E 60%);
+    border-bottom: 3px solid var(--gold);
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "💀";
+    position: absolute;
+    font-size: 260px;
+    opacity: 0.05;
+    top: -40px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .hero-eyebrow { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 12px; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 10vw, 88px); letter-spacing: 0.05em; line-height: 1; color: var(--bone); text-shadow: 0 0 40px rgba(212,160,23,0.3); }
+  .hero-sub { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); font-size: 18px; margin-top: 12px; }
+  .hero-meta { margin-top: 24px; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+  .hero-meta span { text-transform: uppercase; }
+  .hero-meta strong { color: var(--gold); }
+
+  .rating-bar { background: var(--steel); border-bottom: 1px solid #333; padding: 20px 24px; display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .rating-item { text-align: center; }
+  .rating-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .rating-val { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--gold); }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .tabs { display: flex; justify-content: center; gap: 0; border-bottom: 2px solid #222; margin: 48px 0 0; flex-wrap: wrap; }
+  .tab { background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.1em; padding: 14px 28px; cursor: pointer; transition: color 0.2s, border-color 0.2s; margin-bottom: -2px; }
+  .tab:hover { color: var(--bone); }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .panel { display: none; padding: 48px 0 80px; }
+  .panel.active { display: block; }
+
+  /* BLOG */
+  .blog-section-label { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .blog h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(32px, 6vw, 52px); letter-spacing: 0.04em; line-height: 1.1; color: var(--bone); margin-bottom: 20px; }
+  .blog p { color: #C8C0A8; font-size: 16px; margin-bottom: 20px; }
+  .blog .lead { font-size: 18px; color: var(--bone); font-weight: 600; border-left: 3px solid var(--gold); padding-left: 20px; margin-bottom: 28px; }
+  .blog h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.08em; color: var(--gold); margin: 36px 0 10px; }
+
+  .callout {
+    background: linear-gradient(135deg, #1a0a20, #0E0E0E);
+    border: 1px solid var(--purple);
+    border-radius: 4px;
+    padding: 22px 26px;
+    margin: 28px 0;
+    font-style: italic;
+    color: #d0c0f0;
+    font-size: 15px;
+  }
+  .callout strong { color: white; font-style: normal; }
+
+  .rant-box {
+    background: #1a0000;
+    border: 1px solid var(--crimson);
+    border-radius: 4px;
+    padding: 22px 26px;
+    margin: 28px 0;
+    font-size: 15px;
+    color: #f0c0c0;
+  }
+  .rant-box strong { color: white; }
+
+  .merch-box {
+    background: #0a1a0a;
+    border: 1px solid #3a7a3a;
+    border-radius: 4px;
+    padding: 22px 26px;
+    margin: 28px 0;
+    font-size: 15px;
+    color: #b0d0b0;
+  }
+  .merch-box strong { color: white; }
+
+  .verdict-box {
+    background: linear-gradient(135deg, #1a1200, #0E0E0E);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 28px;
+    margin: 40px 0;
+    text-align: center;
+  }
+  .verdict-box .v-label { font-size: 11px; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  .verdict-box .v-score { font-family: 'Bebas Neue', sans-serif; font-size: 72px; color: var(--gold); line-height: 1; }
+  .verdict-box .v-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--bone); margin-top: 8px; }
+  .verdict-box .v-disclaimer { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  .divider { border: none; border-top: 1px solid #222; margin: 36px 0; }
+
+  /* VLOG */
+  .vlog-card { background: var(--steel); border-radius: 6px; padding: 28px; margin-bottom: 20px; border-left: 3px solid var(--gold); }
+  .vlog-card .vc-time { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 6px; }
+  .vlog-card .vc-heading { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--bone); margin-bottom: 8px; }
+  .vlog-card p { color: #C8C0A8; font-size: 15px; }
+  .vlog-card .note { margin-top: 10px; font-size: 13px; color: var(--gold); font-style: italic; }
+  .vlog-intro { background: linear-gradient(135deg, var(--crimson), #3a0a0a); border-radius: 6px; padding: 24px 28px; margin-bottom: 32px; }
+  .vlog-intro p { color: var(--bone); font-size: 15px; }
+  .vlog-title-tag { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: white; margin-bottom: 6px; letter-spacing: 0.05em; }
+
+  /* TWITTER */
+  .tweet-card { background: #16181c; border: 1px solid #2f3336; border-radius: 12px; padding: 20px; margin-bottom: 16px; max-width: 540px; }
+  .tweet-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .tweet-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--crimson)); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: white; flex-shrink: 0; }
+  .tweet-names { line-height: 1.3; }
+  .tweet-handle { font-weight: 700; font-size: 15px; color: white; }
+  .tweet-at { font-size: 14px; color: var(--muted); }
+  .tweet-body { color: white; font-size: 15px; line-height: 1.6; white-space: pre-line; }
+  .tweet-body .hashtag { color: #1d9bf0; }
+  .tweet-purpose { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; margin-top: 24px; }
+
+  .copy-btn { background: none; border: 1px solid #444; color: var(--muted); font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 4px; cursor: pointer; margin-top: 12px; transition: border-color 0.2s, color 0.2s; }
+  .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .copy-btn.copied { border-color: #4caf50; color: #4caf50; }
+
+  footer { text-align: center; padding: 32px; font-size: 12px; color: #444; border-top: 1px solid #1a1a1a; }
+  footer span { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">iamtherexiest · Movie Review</div>
+  <div class="hero-title">He-Man</div>
+  <div class="hero-sub">Masters of the Universe (2026) — A Review From a Lifelong Skeletor Fan</div>
+  <div class="hero-meta">
+    <span>Director: <strong>Travis Knight</strong></span>
+    <span>Cast: <strong>Galitzine · Leto · Elba · Mendes</strong></span>
+    <span>Runtime: <strong>2h 13m</strong></span>
+    <span>Studio: <strong>Amazon MGM</strong></span>
+  </div>
+</div>
+
+<div class="rating-bar">
+  <div class="rating-item">
+    <div class="rating-label">Rotten Tomatoes</div>
+    <div class="rating-val">66%</div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-label">Audience Score</div>
+    <div class="rating-val">88%</div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-label">Metacritic</div>
+    <div class="rating-val">52</div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-label">iamtherexiest</div>
+    <div class="rating-val">★★★★½</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('blog', this)">📝 Blog Post</button>
+    <button class="tab" onclick="showTab('vlog', this)">🎥 Vlog Script</button>
+    <button class="tab" onclick="showTab('twitter', this)">𝕏 Twitter Posts</button>
+  </div>
+
+  <!-- ══════════ BLOG ══════════ -->
+  <div id="blog" class="panel blog active">
+
+    <div class="blog-section-label">Blog Post · Full Review</div>
+    <h2>They Made Me Cheer for He-Man.<br>I'm Still Pro-Skeletor.</h2>
+
+    <p class="lead">Fair warning: I am a lifelong Skeletor fan. My mom wouldn't even buy me the action figure as a kid because she said he was the devil. After watching this movie... she might not have been wrong. But I still love him.</p>
+
+    <p>Let me paint you a picture. I walked into this theater with my Skeletor cup and my Skeletor popcorn bucket — because of course I did. The cup? Amazing. The bucket? Incredible. The Castle Grayskull set they were selling in the lobby for $65? I walked past it. I told myself no. I am still thinking about that decision and I am not okay.</p>
+
+    <div class="merch-box">
+      <strong>🍿 Real Talk on the Merch:</strong> They had the Skeletor cup, they had the Skeletor popcorn bucket — but once again, nobody thought to put the Sword of Power in the merch lineup. 😠 Every time. EVERY time. Get it together, Hollywood. Also: buy the Castle Grayskull. Don't be like me. Just buy it. I'm going back.
+    </div>
+
+    <h3>The Setup</h3>
+    <p>For the uninitiated: Prince Adam crash-landed on Earth as a child, got separated from his magical Power Sword — the thing that transforms him into He-Man — and spent nearly two decades living as a regular guy with zero memory of Eternia. The movie picks up when he finally tracks the sword down and gets yanked back across space to face his destiny and the full force of Skeletor's army.</p>
+
+    <p>It's a classic reluctant hero story. It hits the expected beats. But the emotional core — Adam wrestling with identity, legacy, and a father he barely knows — gives the film something to stand on when the plot goes exactly where you know it's going.</p>
+
+    <h3>What I Loved</h3>
+    <p>Seeing Cringer was everything. They gave us Cringer and I was smiling the whole time. That's all I'll say — no spoilers — but fans of the original cartoon are going to feel that scene in their chest.</p>
+
+    <p>The action is relentless and genuinely well-constructed. Sword fights, cavalry charges, magical chaos — this movie earns its runtime in pure spectacle. By the time I was 3/4 of the way through, I had consumed two large sodas and my bladder was sending me emergency alerts. I did not move. I held it. I was NOT missing a single frame of this film. That is how you know the action works.</p>
+
+    <p>The score by Daniel Pemberton is outstanding. Full 80s synth-rock energy that walks the line between nostalgia and something genuinely cinematic. Idris Elba as Man-At-Arms is exactly what you want — stoic, commanding, trustworthy. Camila Mendes as Teela brings real fire.</p>
+
+    <h3>The Skeletor Situation (We Need to Talk)</h3>
+    <p>Okay. Here's where I have to get into it — carefully, because I refuse to spoil anything.</p>
+
+    <p>Jared Leto's Skeletor is well-played. Genuinely. He's got the camp, he's got the menace, he's got the theatrical villain energy that the character demands. I respect the performance.</p>
+
+    <div class="callout">
+      <strong>But I'm going to be honest with you:</strong> this movie is anti-Skeletor propaganda. They leaned into some choices with his character — certain mannerisms, certain innuendos — that felt designed to make the audience distance themselves from him. As someone who has been pro-Skeletor since childhood, I felt it. I saw what they were doing. And despite all of it... I found myself cheering for He-Man. I'm not proud of it. I want that noted for the record.
+    </div>
+
+    <div class="rant-box">
+      <strong>A Note From a Lifelong Fan:</strong> My mom never bought me Skeletor as a kid. She said he was the devil. I always thought that was dramatic. Then I sat in that dark theater, watching this movie, and somewhere around the second act I started thinking... <em>okay, this guy really might be the devil.</em> The movie got in my head. That's either great filmmaking or very effective propaganda. Possibly both. I'm still pro-Skeletor. But I understand my mom a little better now.
+    </div>
+
+    <h3>The One Real Complaint</h3>
+    <p>Not enough Battle Cat. I'll say it plainly and I'll say it loud. They gave us a taste and then kept him on the sideline. In a film with this budget, with this much love for the source material, we deserved more Cringer/Battle Cat screen time. This is my only true grievance. Fix it in the sequel.</p>
+
+    <h3>Should You Go?</h3>
+    <p>Yes. Go see it. Go in Dolby if you can — the sound alone is worth it. Buy the Castle Grayskull at the lobby. Don't be stubborn like me. The movie is loud, colorful, full of action, genuinely funny when it wants to be, and loaded with Easter eggs that longtime fans are going to lose their minds over.</p>
+
+    <p>Audiences are giving it 88% on Rotten Tomatoes. Critics are more mixed at 66%. I'm with the audience. This film knows exactly what it is and it commits fully. That matters.</p>
+
+    <p>I'm going back. I'm buying the Castle Grayskull. I'm getting another Skeletor bucket. And I am bringing an empty stomach this time because two large sodas at the 3/4 mark is a decision I deeply regret.</p>
+
+    <div class="verdict-box">
+      <div class="v-label">iamtherexiest Verdict</div>
+      <div class="v-score">★★★★½</div>
+      <div class="v-text">"They turned me into a He-Man fan for 2 hours and 13 minutes. I'm still pro-Skeletor. This movie is propaganda. Outstanding propaganda."</div>
+      <div class="v-disclaimer">⚠️ Spoiler-free. No Sword of Power merch anywhere. Castle Grayskull was $65. Go buy it.</div>
+    </div>
+
+    <hr class="divider" />
+    <p style="color:var(--muted); font-size:14px;">📌 <em>Masters of the Universe is in theaters now. Bring snacks. Use the bathroom first.</em></p>
+
+    <button class="copy-btn" onclick="copyContent('blog-text', this)">Copy Blog Post Text</button>
+    <div id="blog-text" style="display:none;">THEY MADE ME CHEER FOR HE-MAN. I'M STILL PRO-SKELETOR.
+
+Fair warning: I am a lifelong Skeletor fan. My mom wouldn't even buy me the action figure as a kid because she said he was the devil. After watching this movie... she might not have been wrong. But I still love him.
+
+Let me paint you a picture. I walked into this theater with my Skeletor cup and my Skeletor popcorn bucket — because of course I did. The cup? Amazing. The bucket? Incredible. The Castle Grayskull set they were selling in the lobby for $65? I walked past it. I told myself no. I am still thinking about that decision and I am not okay.
+
+Real Talk on the Merch: They had the Skeletor cup and bucket — but once again, nobody thought to include the Sword of Power. 😠 EVERY time. Also: buy the Castle Grayskull. Don't be like me. Just buy it. I'm going back.
+
+THE SETUP
+Prince Adam crash-landed on Earth as a child, got separated from his magical Power Sword, and spent nearly two decades as a regular guy. The movie picks up when he tracks the sword down and gets pulled back to Eternia to face Skeletor. Classic reluctant hero arc, but the emotional core — Adam wrestling with identity and legacy — gives the film something real to stand on.
+
+WHAT I LOVED
+Seeing Cringer was everything. No spoilers — but fans of the original cartoon are going to feel that scene in their chest.
+
+The action is relentless. By the time I was 3/4 through, I had consumed two large sodas and my bladder was sending me emergency alerts. I did not move. I was NOT missing a single frame. That is how you know the action works.
+
+The score by Daniel Pemberton is outstanding — full 80s synth-rock energy. Idris Elba as Man-At-Arms is exactly what you want. Camila Mendes as Teela brings real fire.
+
+THE SKELETOR SITUATION
+Jared Leto's Skeletor is well-played. He's got the camp, the menace, the theatrical villain energy the character demands.
+
+But I'll be honest: this movie is anti-Skeletor propaganda. They leaned into certain choices — certain mannerisms, certain innuendos — designed to make audiences distance themselves from him. As a lifelong Skeletor fan, I felt it. And despite all of it... I found myself cheering for He-Man. I'm not proud of it.
+
+My mom never bought me Skeletor as a kid. She said he was the devil. I always thought that was dramatic. Then somewhere around the second act of this movie I started thinking... okay, this guy really might be the devil. The film got in my head. I'm still pro-Skeletor. But I understand my mom a little better now.
+
+THE ONE REAL COMPLAINT
+Not enough Battle Cat. I'll say it plainly and I'll say it loud. We deserved more Cringer/Battle Cat screen time. Fix it in the sequel.
+
+SHOULD YOU GO?
+Yes. Go see it. Go in Dolby if you can. Buy the Castle Grayskull at the lobby — don't be stubborn like me. This movie knows exactly what it is and commits fully. Audiences are giving it 88% on Rotten Tomatoes and I'm with the audience.
+
+I'm going back. I'm buying the Castle Grayskull. I'm getting another Skeletor bucket. And I am bringing an empty stomach because two large sodas at the 3/4 mark is a decision I deeply regret.
+
+iamtherexiest Verdict: 4.5/5 Stars
+"They turned me into a He-Man fan for 2 hours and 13 minutes. I'm still pro-Skeletor. This movie is propaganda. Outstanding propaganda."
+
+⚠️ Spoiler-free. No Sword of Power merch anywhere. Castle Grayskull was $65. Go buy it.</div>
+  </div>
+
+  <!-- ══════════ VLOG ══════════ -->
+  <div id="vlog" class="panel">
+
+    <div class="vlog-intro">
+      <div class="vlog-title-tag">🎥 VLOG SCRIPT — Full Review</div>
+      <p>Suggested title: <strong>"He-Man Made Me Cheer Against Skeletor and I'm Not Happy About It"</strong><br />
+      Tone: Rex-voice all the way. Funny, passionate, a little offended, ultimately charmed.</p>
+    </div>
+
+    <div class="vlog-card">
+      <div class="vc-time">0:00 – 0:40 · HOOK</div>
+      <div class="vc-heading">Open With the Merch</div>
+      <p><em>[Hold up the Skeletor cup and popcorn bucket to camera]</em><br /><br />
+      "Okay. Skeletor cup. Skeletor popcorn bucket. These are my trophies from going to see the new He-Man movie — Masters of the Universe 2026. And yes, I am aware I look ridiculous holding these. But you know what they did NOT have? The Sword of Power. Again. Not in the merch lineup. Not anywhere. I checked. This is a problem that keeps repeating itself and I need Hollywood to do better.<br /><br />
+      Also — there was a $65 Castle Grayskull playset in the lobby. I didn't buy it. We're gonna come back to that. It haunts me."</p>
+      <p class="note">💡 Seriously, open with the cup and bucket in frame. That's your thumbnail right there.</p>
+    </div>
+
+    <div class="vlog-card">
+      <div class="vc-time">0:40 – 1:30 · CONTEXT</div>
+      <div class="vc-heading">Who I Am In This Story</div>
+      <p><em>[Put the merch down, face camera directly]</em><br /><br />
+      "Before I review this movie, you need to understand one thing about me: I am a Skeletor fan. Have been my whole life. My mom actually refused to buy me the Skeletor action figure as a kid because she said — and I quote — 'he's the devil.' I grew up thinking that was extreme. I went into this movie ready to defend my guy.<br /><br />
+      And then... things happened. We'll get to it."</p>
+    </div>
+
+    <div class="vlog-card">
+      <div class="vc-time">1:30 – 3:30 · THE GOOD STUFF</div>
+      <div class="vc-heading">What Worked</div>
+      <p><em>[Lean forward, enthusiastic]</em><br /><br />
+      "Alright — what did I love? The action. Brah, this movie has ACTION. Sword fights, full battles, magical chaos — it does not let up. Here's how I know: I drank two large sodas. TWO. By the time we hit like the three-quarter mark, my bladder was done with me. It was sending me messages. Urgent messages. I did not get up. I held it for the entire third act because there was no way I was missing anything. That is a real endorsement.<br /><br />
+      Seeing Cringer — I'm not gonna spoil it, but when that moment hits, fans of the original cartoon are gonna feel it. I grinned like a child.<br /><br />
+      The score is incredible — full 80s synth energy, feels like a movie from that era but modern. Idris Elba as Man-At-Arms? Built different. The man just has natural authority. Camila Mendes as Teela brought real fire. Lots of action, great cast, great music. So far so good."</p>
+    </div>
+
+    <div class="vlog-card">
+      <div class="vc-time">3:30 – 5:30 · THE SKELETOR PROBLEM</div>
+      <div class="vc-heading">The Part That Bothered Me (As a Fan)</div>
+      <p><em>[Sit back. Take a breath. This is serious.]</em><br /><br />
+      "Okay. Jared Leto as Skeletor. He's good. He's genuinely good — he's got the camp, he's got the menace, he understands what this character is supposed to be. I want to say that first.<br /><br />
+      But — and this is a big but — this movie is anti-Skeletor propaganda. I'm calling it what it is. They made some choices with him. Certain mannerisms. Certain... innuendos. Nothing I'll detail specifically 'cause I'm keeping this spoiler-free, but there are moments where the film is clearly trying to get you to NOT be on his side. And as someone who has been pro-Skeletor since childhood, I felt manipulated.<br /><br />
+      And it WORKED. That's the worst part. I caught myself — halfway through this movie — cheering for He-Man. ME. Cheering for He-Man. I had to check myself. But the movie just... it got to me.<br /><br />
+      And then I started thinking about what my mom said when I was a kid. 'He's the devil.' And I'm sitting in that theater and I'm going... <em>is she right?</em> Like, is Skeletor actually just... the devil? The movie made me question things I've held sacred for years. Still pro-Skeletor. But shaken."</p>
+    </div>
+
+    <div class="vlog-card">
+      <div class="vc-time">5:30 – 6:30 · THE COMPLAINT + VERDICT</div>
+      <div class="vc-heading">Battle Cat & Final Score</div>
+      <p><em>[Direct, firm, final]</em><br /><br />
+      "One real complaint: not enough Battle Cat. They gave us Cringer, which I appreciated deeply, but Battle Cat needed more screen time. That's it. That's the note. Fix it in the sequel.<br /><br />
+      Final score: four and a half stars. I loved this movie. I didn't expect to love it as much as I did, but here we are. It's big, it's fun, it's packed with action, it's full of nostalgia without being lazy about it, and it has genuine heart.<br /><br />
+      Also — I'm going back to the theater. I need to see it again. And I'm buying the Castle Grayskull this time. Sixty-five dollars. I should've done it the first time and I know that now."</p>
+    </div>
+
+    <div class="vlog-card">
+      <div class="vc-time">6:30 – 7:00 · OUTRO</div>
+      <div class="vc-heading">Send It Home</div>
+      <p><em>[Pick the Skeletor cup back up. Look at it. Look at camera.]</em><br /><br />
+      "Go see He-Man. Bring an empty stomach if you plan to drink anything. Use the bathroom first — I cannot stress that enough. And buy the Castle Grayskull in the lobby. Don't walk past it. Learn from me.<br /><br />
+      Full written review is live on iamtherexiest right now. Drop your take in the comments — especially if you're also pro-Skeletor and also got your faith shaken. We need to process this together. Like and subscribe. Mahalo."</p>
+      <p class="note">💡 End card: hold the cup and bucket up one more time. "They still didn't make the Sword of Power." Fade out.</p>
+    </div>
+
+  </div>
+
+  <!-- ══════════ TWITTER ══════════ -->
+  <div id="twitter" class="panel">
+
+    <div class="blog-section-label">Twitter / X Posts · Ready to Copy</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:36px; margin-bottom:8px;">6 Posts — All Rex, No Filter</h2>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:32px;">Drop these before, during, and after your review goes live.</p>
+
+    <div class="tweet-purpose">🍿 Pre-Review Hype (Post Day Of / Night Of)</div>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <div class="tweet-avatar">R</div>
+        <div class="tweet-names"><div class="tweet-handle">iamtherexiest</div><div class="tweet-at">@iamtherexiest</div></div>
+      </div>
+      <div class="tweet-body">Skeletor cup ✅
+Skeletor popcorn bucket ✅
+Sword of Power merch: ❌ (they NEVER have it 😠)
+Castle Grayskull in the lobby for $65 that I did NOT buy: 😞
+
+About to go watch He-Man. Full review incoming.
+
+<span class="hashtag">#MastersOfTheUniverse #iamtherexiest</span></div>
+    </div>
+    <button class="copy-btn" onclick="copyTweet(this, 'Skeletor cup ✅\nSkeletor popcorn bucket ✅\nSword of Power merch: ❌ (they NEVER have it 😠)\nCastle Grayskull in the lobby for $65 that I did NOT buy: 😞\n\nAbout to go watch He-Man. Full review incoming.\n\n#MastersOfTheUniverse #iamtherexiest')">Copy Tweet</button>
+
+    <div class="tweet-purpose">😤 Hot Take (Post Right After)</div>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <div class="tweet-avatar">R</div>
+        <div class="tweet-names"><div class="tweet-handle">iamtherexiest</div><div class="tweet-at">@iamtherexiest</div></div>
+      </div>
+      <div class="tweet-body">Just walked out of He-Man.
+
+I am a lifelong Skeletor fan. My mom said he was the devil and wouldn't buy me the toy as a kid.
+
+I spent 2 hours and 13 minutes cheering for He-Man.
+
+I need to sit with this.
+
+<span class="hashtag">#MastersOfTheUniverse #HeMan</span></div>
+    </div>
+    <button class="copy-btn" onclick="copyTweet(this, 'Just walked out of He-Man.\n\nI am a lifelong Skeletor fan. My mom said he was the devil and wouldn\'t buy me the toy as a kid.\n\nI spent 2 hours and 13 minutes cheering for He-Man.\n\nI need to sit with this.\n\n#MastersOfTheUniverse #HeMan')">Copy Tweet</button>
+
+    <div class="tweet-purpose">💀 The Propaganda Take (Engagement Magnet)</div>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <div class="tweet-avatar">R</div>
+        <div class="tweet-names"><div class="tweet-handle">iamtherexiest</div><div class="tweet-at">@iamtherexiest</div></div>
+      </div>
+      <div class="tweet-body">He-Man (2026) is the most effective anti-Skeletor propaganda film ever made.
+
+I went in a Skeletor loyalist. I came out shaken. 
+
+The movie made certain... choices about how they portrayed him. I saw what they were doing. And it still worked on me.
+
+4.5/5 stars. Still pro-Skeletor. Barely.
+
+<span class="hashtag">#HeMan #MastersOfTheUniverse #iamtherexiest</span></div>
+    </div>
+    <button class="copy-btn" onclick="copyTweet(this, 'He-Man (2026) is the most effective anti-Skeletor propaganda film ever made.\n\nI went in a Skeletor loyalist. I came out shaken.\n\nThe movie made certain... choices about how they portrayed him. I saw what they were doing. And it still worked on me.\n\n4.5/5 stars. Still pro-Skeletor. Barely.\n\n#HeMan #MastersOfTheUniverse #iamtherexiest')">Copy Tweet</button>
+
+    <div class="tweet-purpose">😭 The Regret Tweet</div>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <div class="tweet-avatar">R</div>
+        <div class="tweet-names"><div class="tweet-handle">iamtherexiest</div><div class="tweet-at">@iamtherexiest</div></div>
+      </div>
+      <div class="tweet-body">The Castle Grayskull playset was $65 in the theater lobby.
+
+I didn't buy it.
+
+I have been thinking about this decision every hour since I left.
+
+I'm going back to see it a second time. I'm buying it. This is not up for debate.
+
+<span class="hashtag">#HeMan #MastersOfTheUniverse #BuyTheCastle</span></div>
+    </div>
+    <button class="copy-btn" onclick="copyTweet(this, 'The Castle Grayskull playset was $65 in the theater lobby.\n\nI didn\'t buy it.\n\nI have been thinking about this decision every hour since I left.\n\nI\'m going back to see it a second time. I\'m buying it. This is not up for debate.\n\n#HeMan #MastersOfTheUniverse #BuyTheCastle')">Copy Tweet</button>
+
+    <div class="tweet-purpose">🎥 Review Drop Post</div>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <div class="tweet-avatar">R</div>
+        <div class="tweet-names"><div class="tweet-handle">iamtherexiest</div><div class="tweet-at">@iamtherexiest</div></div>
+      </div>
+      <div class="tweet-body">He-Man review is live on iamtherexiest 🎥📝
+
+4.5 stars. Here's my full take:
+
+✅ The action made me hold a full bladder for 45 min
+✅ Cringer scene = chefs kiss 
+✅ Jared Leto understood the assignment
+⚠️ This movie is anti-Skeletor propaganda
+❌ STILL no Sword of Power in the merch
+❌ Not enough Battle Cat
+
+Blog + vlog links in bio.
+
+<span class="hashtag">#HeMan #MastersOfTheUniverse #iamtherexiest</span></div>
+    </div>
+    <button class="copy-btn" onclick="copyTweet(this, 'He-Man review is live on iamtherexiest 🎥📝\n\n4.5 stars. Here\'s my full take:\n\n✅ The action made me hold a full bladder for 45 min\n✅ Cringer scene = chefs kiss\n✅ Jared Leto understood the assignment\n⚠️ This movie is anti-Skeletor propaganda\n❌ STILL no Sword of Power in the merch\n❌ Not enough Battle Cat\n\nBlog + vlog links in bio.\n\n#HeMan #MastersOfTheUniverse #iamtherexiest')">Copy Tweet</button>
+
+    <div class="tweet-purpose">😂 The Mom Tweet (Personal Story / Viral Potential)</div>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <div class="tweet-avatar">R</div>
+        <div class="tweet-names"><div class="tweet-handle">iamtherexiest</div><div class="tweet-at">@iamtherexiest</div></div>
+      </div>
+      <div class="tweet-body">My mom never bought me Skeletor as a kid.
+
+She said he was the devil.
+
+I always thought that was dramatic.
+
+I just watched the new He-Man movie and I spent the whole third act wondering if she was right.
+
+She might owe me an apology. Or I owe her one. I'm still processing.
+
+<span class="hashtag">#HeMan #MastersOfTheUniverse #Skeletor</span></div>
+    </div>
+    <button class="copy-btn" onclick="copyTweet(this, 'My mom never bought me Skeletor as a kid.\n\nShe said he was the devil.\n\nI always thought that was dramatic.\n\nI just watched the new He-Man movie and I spent the whole third act wondering if she was right.\n\nShe might owe me an apology. Or I owe her one. I\'m still processing.\n\n#HeMan #MastersOfTheUniverse #Skeletor')">Copy Tweet</button>
+
+  </div>
+</div>
+
+<footer>
+  <span>iamtherexiest</span> · Big Roots Music · He-Man Review Content Pack · 2026<br />
+  <span style="color:#444; font-size:11px;">Still pro-Skeletor. Always.</span>
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function copyContent(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copied!'; btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy Blog Post Text'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+  function copyTweet(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copied!'; btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy Tweet'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
